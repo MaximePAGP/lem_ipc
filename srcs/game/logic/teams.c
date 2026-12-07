@@ -43,7 +43,10 @@ size_t  count_teams_unsafe(t_ipc *ipc, t_team_count teams[MAX_TEAMS]) {
 }
 
 
-size_t  count_full_teams(const t_team_count *teams, size_t nb_teams) {
+/*
+* @details a team is considered minimal when it has at least 2 players on the board
+*/
+size_t  count_teams_with_min_players(const t_team_count *teams, size_t nb_teams) {
     size_t  full_teams = 0;
 
     for (size_t i = 0; i < nb_teams; i++) {

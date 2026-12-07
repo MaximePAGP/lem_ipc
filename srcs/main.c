@@ -11,7 +11,7 @@ volatile sig_atomic_t   G_IS_RUNNING = 1;
 void    init_signals(void);
 int     handle_args(int argc, char **argv);
 void    init_ipc(t_ipc *ipc);
-void    display_map(t_ipc *ipc);
+void    display_map_unsafe(t_ipc *ipc);
 void    clean_ipc(t_ipc *ipc);
 
 static void set_ipc_defaults(t_ipc *ipc) {
@@ -33,13 +33,38 @@ int main(int argc, char **argv) {
     init_signals();
     init_random();
     init_ipc(&ipc);
+
     if (!add_player_safe(&ipc, team_id)) {
         clean_ipc(&ipc);
         return (EXIT_FAILURE);
     }
-    while (G_IS_RUNNING) { 
-        display_map(&ipc);
+
+    wait_for_game_start_safe(&ipc);
+
+    while (G_IS_RUNNING) {
+        sem_lock(ipc.sem_id);
+
+        if (is_dead_unsafe(&ipc, &ipc.player)) {
+            remove_player_unsafe(&ipc);
+            sem_unlock(ipc.sem_id);
+            print_msg(STDOUT_FILENO, "You were catched!\n");
+            break;
+        }
+
+        if (check_game_over_unsafe(&ipc)) {
+            int winner_team_id = ipc.s_map->winner_team_id;
+
+            sem_unlock(ipc.sem_id);
+            announce_end_status(winner_team_id, ipc.player.team_id);
+            break;
+        }
+
+        display_map_unsafe(&ipc);
+        sem_unlock(ipc.sem_id);
+
+        usleep((EIGTH_MS + random_range(FIVE_MS)));
     }
+
     remove_player_safe(&ipc);
     clean_ipc(&ipc);
     return (EXIT_SUCCESS);

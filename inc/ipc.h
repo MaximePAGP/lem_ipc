@@ -13,25 +13,23 @@
 #include <stdbool.h>
 #include <signal.h>
 
-    #ifndef PLAYER_MAX_LIMIT
-        #define PLAYER_MAX_LIMIT 150
-    #endif
-
-    #ifndef PLAYER_LIMIT
-        #define PLAYER_LIMIT 10
-    #endif
-
-    #ifndef TEAM_LIMIT
-        #define TEAM_LIMIT 150
-    #endif
-
     #ifndef MAP_WIDTH
-        #define MAP_WIDTH 25
+        #define MAP_WIDTH 9
     #endif
 
 
     #ifndef MAP_HEIGHT
-        #define MAP_HEIGHT 25
+        #define MAP_HEIGHT 9
+    #endif
+
+
+    #ifndef EIGTH_MS
+        #define EIGTH_MS 8000 // 0,8s
+    #endif
+
+
+    #ifndef FIVE_MS
+        #define FIVE_MS 5000 // 0,5s
     #endif
 
 
@@ -49,9 +47,8 @@ typedef struct  s_player {
 
 typedef struct s_map {
     int         cells[MAP_HEIGHT][MAP_WIDTH];
-    size_t      total_player;
-    size_t      teams[TEAM_LIMIT + 1];
     bool        is_game_over;
+    int         winner_team_id;
     bool        is_game_started;
 }   t_map;
 

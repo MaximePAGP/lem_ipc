@@ -1,6 +1,4 @@
-#include "../../../inc/ipc.h"
 #include "../../../inc/game_logic.h"
-#include "../../../inc/utils.h"
 
 
 static t_team_count *find_team(t_team_count *teams, size_t nb_teams, int team_id) {

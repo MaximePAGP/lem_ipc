@@ -2,37 +2,40 @@
 #include "../../../inc/game_logic.h"
 #include "../../../inc/utils.h"
 
-
-static int  find_winner_team(const t_team_count *teams, size_t nb_teams) {
-    int     winner_team_id = EMPTY_CELL;
-    size_t  best_count = 0;
-
-    for (size_t i = 0; i < nb_teams; i++) {
-        if (teams[i].count > best_count) {
-            best_count = teams[i].count;
-            winner_team_id = teams[i].team_id;
-        } else if (teams[i].count == best_count)
-            winner_team_id = EMPTY_CELL;
+static int  find_winner_team(const t_map *map) {
+    int winner_team_id = EMPTY_CELL;
+  
+    for (size_t x = 0; x < MAP_WIDTH; x++) {
+        for (size_t y = 0; y < MAP_HEIGHT; y++) {
+            if (map->cells[y][x] != EMPTY_CELL) {
+                if (winner_team_id != map->cells[y][x] && winner_team_id != EMPTY_CELL) {
+                    return (-1); 
+                }
+                winner_team_id = map->cells[y][x];
+            }
+        }        
     }
 
     return (winner_team_id);
 }
 
 
+/*
+* @details the game is over when one team stand fully on the board with no enemies left
+*/
 bool    check_game_over_unsafe(t_ipc *ipc) {
-    t_map           *map = ipc->s_map;
-    t_team_count    teams[MAX_TEAMS] = {0};
-    size_t          nb_teams;
+    t_map   *map = ipc->s_map;
 
     if (map->is_game_over)
         return (true);
 
-    nb_teams = count_teams_unsafe(ipc, teams);
-    if (count_full_teams(teams, nb_teams) >= 2)
+    int winner_team_id = find_winner_team(map);
+    if (winner_team_id == -1)
         return (false);
 
     map->is_game_over = true;
-    map->winner_team_id = find_winner_team(teams, nb_teams);
+    map->winner_team_id = winner_team_id;
+    
     return (true);
 }
 

@@ -11,7 +11,7 @@
 
 
 static  void    display_usage(void) {
-    const char *usage_msg = "Usage: ./lem_ipc <team_id>\n";
+    const char *usage_msg = "Usage: ./lemipc <team_id>\n";
     const char *team_id_description = "<team_id> must be an positive integer\n";
 
     write(STDERR_FILENO, usage_msg, strlen(usage_msg));

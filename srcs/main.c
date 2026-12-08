@@ -52,10 +52,8 @@ int main(int argc, char **argv) {
         }
 
         if (check_game_over_unsafe(&ipc)) {
-            int winner_team_id = ipc.s_map->winner_team_id;
-
             sem_unlock(ipc.sem_id);
-            announce_end_status(winner_team_id, ipc.player.team_id);
+            announce_end_status(ipc.s_map->winner_team_id, ipc.player.team_id);
             break;
         }
 

@@ -9,12 +9,6 @@
 volatile sig_atomic_t   G_IS_RUNNING = 1;
 
 
-void    init_signals(void);
-int     handle_args(int argc, char **argv);
-void    init_ipc(t_ipc *ipc);
-void    display_map_unsafe(t_ipc *ipc);
-void    clean_ipc(t_ipc *ipc);
-
 static void set_ipc_defaults(t_ipc *ipc) {
     ipc->shm_key = -1;
     ipc->sem_key = -1;
@@ -57,7 +51,7 @@ int main(int argc, char **argv) {
             announce_end_status(ipc.s_map->winner_team_id, ipc.player.team_id);
             break;
         }
-
+        bfs_unsafe(&ipc.player, ipc.s_map);
         display_map_unsafe(&ipc);
         sem_unlock(ipc.sem_id);
 

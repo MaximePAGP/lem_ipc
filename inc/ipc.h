@@ -3,7 +3,6 @@
 
 
 #include <sys/types.h>
-#include <sys/ipc.h>
 #include <sys/shm.h>
 #include <sys/sem.h>
 #include <sys/msg.h>
@@ -72,5 +71,8 @@ typedef struct  s_msg {
 }   t_msg;
 
 extern volatile sig_atomic_t G_IS_RUNNING;
+
+void    init_ipc(t_ipc *ipc);
+void    clean_ipc_safe(t_ipc *ipc);
 
 #endif

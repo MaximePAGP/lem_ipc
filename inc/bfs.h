@@ -30,6 +30,8 @@ typedef struct s_bfs_queue {
 
 typedef struct s_bfs_graph {
     t_bfs_node  nodes[MAP_HEIGHT][MAP_WIDTH];
+    t_bfs_node  *closest_enemy;
+    t_bfs_node  *closest_ally;
     t_bfs_queue queue;
 } t_bfs_graph;
 

@@ -1,6 +1,5 @@
 #include "../../../inc/ipc.h"
 #include "../../../inc/player.h"
-#include "../../../inc/utils.h"
 
 static bool is_valid_cell(int x, int y) {
     return (x >= 0 && x < MAP_WIDTH && y >= 0 && y < MAP_HEIGHT);

@@ -3,11 +3,20 @@
 
 # include "ipc.h"
 
+typedef enum {
+    BFS_DIR_INIT = -1,
+    BFS_DIR_UP,
+    BFS_DIR_RIGHT,
+    BFS_DIR_DOWN,
+    BFS_DIR_LEFT,
+} e_bfs_direction;
+
 typedef struct s_bfs_node {
-    size_t  x;
-    size_t  y;
-    size_t  distance;
-    bool    visited;
+    size_t          x;
+    size_t          y;
+    size_t          distance;
+    bool            visited;
+    e_bfs_direction dir;
 } t_bfs_node;
 
 

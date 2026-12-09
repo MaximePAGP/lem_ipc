@@ -17,6 +17,8 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
     }
     graph->queue.front = 0;
     graph->queue.back = 0;
+    graph->closest_enemy = NULL;
+    graph->closest_ally = NULL;
 }
 
 
@@ -26,31 +28,79 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
 
 
   void    push(t_bfs_queue *queue, t_bfs_node node) {
+    if (!queue) return;
+
     queue->nodes[queue->back] = node;
     queue->back = (queue->back + 1);
 }
 
 
-  t_bfs_node  pop(t_bfs_queue *queue) {
-    t_bfs_node  node = queue->nodes[queue->front];
+  t_bfs_node  *pop(t_bfs_queue *queue) {
+    t_bfs_node  *node = &queue->nodes[queue->front];
 
     queue->front = (queue->front + 1);
     return (node);
 }
 
 
+void    assign_direction(t_bfs_node *node, e_bfs_direction dir) {
+    if (!node) return;
+    
+    if (dir % 2 == 0) { // UP DOWN
+        if (dir == BFS_DIR_UP)
+            node->dir = BFS_DIR_UP;
+        else if (dir == BFS_DIR_DOWN)
+            node->dir = BFS_DIR_DOWN;
+    } else { // LEFT RIGHT
+        if (dir == BFS_DIR_LEFT)
+            node->dir = BFS_DIR_LEFT;
+        else if (dir == BFS_DIR_RIGHT)
+            node->dir = BFS_DIR_RIGHT;
+    }
+}
+
+void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_direction dir) {
+    if (!graph || !curr_node) return;
+
+    t_bfs_node  *node = &graph->nodes[curr_node->y][curr_node->x];
+
+    if (dir % 2 == 0) { // UP DOWN
+        if (dir == BFS_DIR_UP && node->y > 0)
+            push(&graph->queue, graph->nodes[node->y - 1][node->x]);
+        else if (dir == BFS_DIR_DOWN && (node->y + 1) < MAP_HEIGHT)
+            push(&graph->queue, graph->nodes[node->y + 1][node->x]);
+    } else { // LEFT RIGHT
+        if (dir == BFS_DIR_LEFT && node->x > 0)
+            push(&graph->queue, graph->nodes[node->y][node->x - 1]);
+        else if (dir == BFS_DIR_RIGHT && (node->x + 1) < MAP_WIDTH)
+            push(&graph->queue, graph->nodes[node->y][node->x + 1]);
+    }
+}
+
+
 e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
     t_bfs_graph     graph = {0};
     e_bfs_direction direction = BFS_DIR_INIT;
-    t_bfs_node      *start_node = &graph.nodes[player->y][player->x];
+    t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
+    size_t          i = 0;
 
     init_graph_unsafe(&graph, map);
 
+    push(&graph.queue, *curr_node);
 
+    while (!is_empty(&graph.queue)) {
+        i++; // distance
+        for (size_t dir = 0; dir < 4; dir++) {
+            assign_direction(curr_node, dir);
+            push_edge(&graph, curr_node, dir);
+        }
+        
+        curr_node = pop(&graph.queue);
+    }
 
     (void)player;
     (void)map;
-    (void)start_node;
+    (void)curr_node;
 
     return (direction);
 }

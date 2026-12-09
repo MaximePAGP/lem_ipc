@@ -2,6 +2,7 @@
 #include "game_logic.h"
 #include "player.h"
 #include "utils.h"
+#include "bfs.h"
 
 #include <stdlib.h>
 
@@ -35,7 +36,7 @@ int main(int argc, char **argv) {
     init_ipc(&ipc);
 
     if (!add_player_safe(&ipc, team_id)) {
-        clean_ipc(&ipc);
+        clean_ipc_safe(&ipc);
         return (EXIT_FAILURE);
     }
 
@@ -64,6 +65,6 @@ int main(int argc, char **argv) {
     }
 
     remove_player_safe(&ipc);
-    clean_ipc(&ipc);
+    clean_ipc_safe(&ipc);
     return (EXIT_SUCCESS);
 }

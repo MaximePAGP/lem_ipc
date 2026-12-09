@@ -1,7 +1,7 @@
 #include "../inc/ipc.h"
 #include "../inc/utils.h"
 
-void    clean_ipc(t_ipc *ipc) {
+void    clean_ipc_safe(t_ipc *ipc) {
     struct shmid_ds info;
     bool            is_last = false;
 

@@ -16,6 +16,7 @@ typedef struct s_bfs_node {
     size_t          y;
     size_t          distance;
     bool            visited;
+    int             cell;
     e_bfs_direction dir;
 } t_bfs_node;
 
@@ -31,5 +32,9 @@ typedef struct s_bfs_graph {
     t_bfs_node  nodes[MAP_HEIGHT][MAP_WIDTH];
     t_bfs_queue queue;
 } t_bfs_graph;
+
+
+e_bfs_direction bfs_unsafe(t_player *player, t_map *map);
+
 
 #endif

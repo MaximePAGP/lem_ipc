@@ -22,12 +22,12 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
 }
 
 
-  bool    is_empty(t_bfs_queue *queue) {
+static  bool    is_empty(t_bfs_queue *queue) {
     return (queue->front == queue->back);
 }    
 
 
-  void    push(t_bfs_queue *queue, t_bfs_node *node, e_bfs_direction dir) {
+static  void    push(t_bfs_queue *queue, t_bfs_node *node, e_bfs_direction dir) {
     if (!queue || !node || node->visited) return;
 
     queue->nodes[queue->back] = *node;
@@ -37,7 +37,7 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
 }
 
 
-  t_bfs_node  *pop(t_bfs_queue *queue) {
+static  t_bfs_node  *pop(t_bfs_queue *queue) {
     t_bfs_node  *node = &queue->nodes[queue->front];
 
     queue->front = (queue->front + 1);
@@ -45,7 +45,7 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
 }
 
 
-void    assign_direction(t_bfs_node *node, e_bfs_direction dir) {
+static    void    assign_direction(t_bfs_node *node, e_bfs_direction dir) {
     if (!node) return;
     
     if (dir % 2 == 0) { // UP DOWN
@@ -61,7 +61,7 @@ void    assign_direction(t_bfs_node *node, e_bfs_direction dir) {
     }
 }
 
-void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_direction dir) {
+static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_direction dir) {
     if (!graph || !curr_node) return;
 
     t_bfs_node  *node = &graph->nodes[curr_node->y][curr_node->x];

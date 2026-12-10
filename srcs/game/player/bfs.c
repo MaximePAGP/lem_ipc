@@ -27,10 +27,12 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
 }    
 
 
-  void    push(t_bfs_queue *queue, t_bfs_node node) {
-    if (!queue) return;
+  void    push(t_bfs_queue *queue, t_bfs_node *node, e_bfs_direction dir) {
+    if (!queue || !node || node->visited) return;
 
-    queue->nodes[queue->back] = node;
+    queue->nodes[queue->back] = *node;
+    node->visited = true;
+    node->dir = dir;
     queue->back = (queue->back + 1);
 }
 
@@ -63,18 +65,27 @@ void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_direction dir
     if (!graph || !curr_node) return;
 
     t_bfs_node  *node = &graph->nodes[curr_node->y][curr_node->x];
+    int y = 0;
+    int x = 0;
 
     if (dir % 2 == 0) { // UP DOWN
         if (dir == BFS_DIR_UP && node->y > 0)
-            push(&graph->queue, graph->nodes[node->y - 1][node->x]);
+            y--;
         else if (dir == BFS_DIR_DOWN && (node->y + 1) < MAP_HEIGHT)
-            push(&graph->queue, graph->nodes[node->y + 1][node->x]);
+            y++;
     } else { // LEFT RIGHT
         if (dir == BFS_DIR_LEFT && node->x > 0)
-            push(&graph->queue, graph->nodes[node->y][node->x - 1]);
+            x--;
         else if (dir == BFS_DIR_RIGHT && (node->x + 1) < MAP_WIDTH)
-            push(&graph->queue, graph->nodes[node->y][node->x + 1]);
+            x++;
     }
+    
+    if (!(&graph->nodes[node->y + y][node->x + x])->visited) printf("Pushed node: (y:%zu , x:%zu), direction: %d\n", node->y + y + 1, node->x + x + 1, dir);
+    
+    if (graph->nodes[node->y + y][node->x + x].visited) return;
+
+    graph->nodes[node->y + y][node->x + x].distance = (node->distance + 1);
+    push(&graph->queue, &graph->nodes[node->y + y][node->x + x], dir);
 }
 
 
@@ -82,20 +93,18 @@ e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
     t_bfs_graph     graph = {0};
     e_bfs_direction direction = BFS_DIR_INIT;
     t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
-    size_t          i = 0;
 
     init_graph_unsafe(&graph, map);
 
-    push(&graph.queue, *curr_node);
+    push(&graph.queue, curr_node, BFS_DIR_INIT);
 
     while (!is_empty(&graph.queue)) {
-        i++; // distance
+        curr_node = pop(&graph.queue);
+        printf("Current node: (y:%zu , x:%zu), distance: %zu\n", curr_node->y + 1, curr_node->x + 1, curr_node->distance);
         for (size_t dir = 0; dir < 4; dir++) {
             assign_direction(curr_node, dir);
             push_edge(&graph, curr_node, dir);
         }
-        
-        curr_node = pop(&graph.queue);
     }
 
     (void)player;

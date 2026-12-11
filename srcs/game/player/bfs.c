@@ -30,7 +30,7 @@ static  bool    is_empty(t_bfs_queue *queue) {
 static  void    push(t_bfs_queue *queue, t_bfs_node *node, e_bfs_direction dir) {
     if (!queue || !node || node->visited) return;
 
-    queue->nodes[queue->back] = *node;
+    queue->nodes[queue->back] = node;
     node->visited = true;
     node->dir = dir;
     queue->back = (queue->back + 1);
@@ -38,28 +38,12 @@ static  void    push(t_bfs_queue *queue, t_bfs_node *node, e_bfs_direction dir) 
 
 
 static  t_bfs_node  *pop(t_bfs_queue *queue) {
-    t_bfs_node  *node = &queue->nodes[queue->front];
+    t_bfs_node  *node = queue->nodes[queue->front];
 
     queue->front = (queue->front + 1);
     return (node);
 }
 
-
-static    void    assign_direction(t_bfs_node *node, e_bfs_direction dir) {
-    if (!node) return;
-    
-    if (dir % 2 == 0) { // UP DOWN
-        if (dir == BFS_DIR_UP)
-            node->dir = BFS_DIR_UP;
-        else if (dir == BFS_DIR_DOWN)
-            node->dir = BFS_DIR_DOWN;
-    } else { // LEFT RIGHT
-        if (dir == BFS_DIR_LEFT)
-            node->dir = BFS_DIR_LEFT;
-        else if (dir == BFS_DIR_RIGHT)
-            node->dir = BFS_DIR_RIGHT;
-    }
-}
 
 static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_direction dir) {
     if (!graph || !curr_node) return;
@@ -84,6 +68,8 @@ static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_dir
     
     if (graph->nodes[node->y + y][node->x + x].visited) return;
 
+    e_bfs_direction first_step = (node->dir == BFS_DIR_INIT) ? dir : node->dir;
+
     graph->nodes[node->y + y][node->x + x].distance = (node->distance + 1);
     push(&graph->queue, &graph->nodes[node->y + y][node->x + x], dir);
 }
@@ -102,7 +88,6 @@ e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
         curr_node = pop(&graph.queue);
         printf("Current node: (y:%zu , x:%zu), distance: %zu\n", curr_node->y + 1, curr_node->x + 1, curr_node->distance);
         for (size_t dir = 0; dir < 4; dir++) {
-            assign_direction(curr_node, dir);
             push_edge(&graph, curr_node, dir);
         }
     }

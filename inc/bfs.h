@@ -22,7 +22,7 @@ typedef struct s_bfs_node {
 
 
 typedef struct s_bfs_queue {
-    struct s_bfs_node nodes[MAP_HEIGHT * MAP_WIDTH];
+    struct s_bfs_node *nodes[MAP_HEIGHT * MAP_WIDTH];
     size_t  front;
     size_t  back;
 } t_bfs_queue;

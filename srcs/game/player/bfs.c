@@ -68,9 +68,7 @@ static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_dir
         else if (dir == BFS_DIR_RIGHT && (node->x + 1) < MAP_WIDTH)
             x++;
     }
-    
-    // if (!(&graph->nodes[node->y + y][node->x + x])->visited) printf("Pushed node: (y:%zu , x:%zu), direction: %d\n", node->y + y + 1, node->x + x + 1, dir);
-    
+        
     if (graph->nodes[node->y + y][node->x + x].visited) return;
 
     e_bfs_direction first_step = (node->dir == BFS_DIR_INIT) ? dir : node->dir;
@@ -103,20 +101,31 @@ e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
     t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
 
     init_graph_unsafe(&graph, map);
-
     push(&graph.queue, curr_node, BFS_DIR_INIT);
 
     while (!is_empty(&graph.queue) && !has_find_closest_player(&graph)) {
         curr_node = pop(&graph.queue);
-        // printf("Current node: (y:%zu , x:%zu), distance: %zu\n", curr_node->y + 1, curr_node->x + 1, curr_node->distance);
+        assign_closest_player(&graph, curr_node, player);
+        
+        if (curr_node->cell != EMPTY_CELL && curr_node->distance != 0)
+            continue;
+
         for (size_t dir = 0; dir < 4; dir++) {
             push_edge(&graph, curr_node, dir);
-            assign_closest_player(&graph, curr_node, player);
         }
     }
-    printf("Closest enemy: (y:%zu , x:%zu), distance: %zu\n", graph.closest_enemy->y, graph.closest_enemy->x, graph.closest_enemy->distance);
+
+    if (graph.closest_enemy) {
+        direction = graph.closest_enemy->dir;
+    } else if (graph.closest_ally) {
+        direction = graph.closest_ally->dir;
+    }
+
+    if (graph.closest_enemy) printf("Closest enemy: (y:%zu , x:%zu), distance: %zu\n", graph.closest_enemy->y, graph.closest_enemy->x, graph.closest_enemy->distance);
     if (graph.closest_ally) printf("Closest ally: (y:%zu , x:%zu), distance: %zu\n", graph.closest_ally->y, graph.closest_ally->x, graph.closest_ally->distance);
     else printf("No closest ally found\n");
+
+    printf("Direction to move: %d\n", direction);
 
     return (direction);
 }

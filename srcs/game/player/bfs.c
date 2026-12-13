@@ -95,7 +95,16 @@ static   void    assign_closest_player(t_bfs_graph *graph, t_bfs_node *node, t_p
 }
 
 
-e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
+static void set_fake_player(t_player *fake_player, size_t x, size_t y, int team_id, pid_t pid) {
+    fake_player->x = x;
+    fake_player->y = y;
+    fake_player->team_id = team_id;
+    fake_player->pid = pid;
+}
+
+
+e_bfs_direction bfs_unsafe(t_ipc *ipc, t_player *player, t_map *map) {
+    t_player        fake_player = {0};
     t_bfs_graph     graph = {0};
     e_bfs_direction direction = BFS_DIR_INIT;
     t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
@@ -107,8 +116,12 @@ e_bfs_direction bfs_unsafe(t_player *player, t_map *map) {
         curr_node = pop(&graph.queue);
         assign_closest_player(&graph, curr_node, player);
         
-        if (curr_node->cell != EMPTY_CELL && curr_node->distance != 0)
+        set_fake_player(&fake_player, curr_node->x, curr_node->y, player->team_id, player->pid);
+
+        if ((curr_node->cell != EMPTY_CELL && curr_node->distance != 0) ||
+            is_dead_unsafe(ipc, &fake_player)) {
             continue;
+        }
 
         for (size_t dir = 0; dir < 4; dir++) {
             push_edge(&graph, curr_node, dir);

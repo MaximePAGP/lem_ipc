@@ -2,8 +2,6 @@
 #include "../../../inc/game_logic.h"
 
 
-// is_dead_unsafe
-
 static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
     for (size_t y = 0; y < MAP_HEIGHT; y++) {
         for (size_t x = 0; x < MAP_WIDTH; x++) {

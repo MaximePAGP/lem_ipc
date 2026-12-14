@@ -26,18 +26,40 @@ static void move_player_unsafe(t_ipc *ipc, t_player *player, int dx, int dy) {
     ipc->s_map->cells[new_y][new_x] = player->team_id;
 }
 
-void    move_up_unsafe(t_ipc *ipc, t_player *player) {
+static  void    move_up_unsafe(t_ipc *ipc, t_player *player) {
     move_player_unsafe(ipc, player, 0, -1);
 }
 
-void    move_down_unsafe(t_ipc *ipc, t_player *player) {
+static  void    move_down_unsafe(t_ipc *ipc, t_player *player) {
     move_player_unsafe(ipc, player, 0, 1);
 }
 
-void    move_left_unsafe(t_ipc *ipc, t_player *player) {
+static  void    move_left_unsafe(t_ipc *ipc, t_player *player) {
     move_player_unsafe(ipc, player, -1, 0);
 }
 
-void    move_right_unsafe(t_ipc *ipc, t_player *player) {
+static  void    move_right_unsafe(t_ipc *ipc, t_player *player) {
     move_player_unsafe(ipc, player, 1, 0);
+}
+
+
+void    rush_player_unsafe(t_ipc *ipc, t_player *player, e_bfs_direction dir) {
+    if (!ipc || !player) return;
+
+    switch (dir) {
+        case BFS_DIR_UP:
+            move_up_unsafe(ipc, player);
+            break;
+        case BFS_DIR_DOWN:
+            move_down_unsafe(ipc, player);
+            break;
+        case BFS_DIR_LEFT:
+            move_left_unsafe(ipc, player);
+            break;
+        case BFS_DIR_RIGHT:
+            move_right_unsafe(ipc, player);
+            break;
+        default:
+            break;
+    }
 }

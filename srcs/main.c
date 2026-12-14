@@ -51,10 +51,10 @@ int main(int argc, char **argv) {
             announce_end_status(ipc.s_map->winner_team_id, ipc.player.team_id);
             break;
         }
-        bfs_unsafe(&ipc);
+        rush_player_unsafe(&ipc, &ipc.player, bfs_unsafe(&ipc));
         display_map_unsafe(&ipc);
+        
         sem_unlock(ipc.sem_id);
-
         usleep((EIGTH_MS + random_range(FIVE_MS)));
     }
 

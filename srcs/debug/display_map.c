@@ -1,7 +1,5 @@
 #include "../../inc/ipc.h"
-
-void    sem_lock(int sem_id);
-void    sem_unlock(int sem_id);
+#include "../../inc/utils.h"
 
 static size_t trim_pid(size_t pid) {
     if (pid < 1000)
@@ -22,7 +20,7 @@ static bool is_me(t_ipc *ipc, size_t x, size_t y) {
 void display_map_unsafe(t_ipc *ipc) {
     t_map *map = ipc->s_map;
 
-    printf("\033[H\033[J");
+    // printf("\033[H\033[J");
     printf("My pid is %zu, team %d\n", trim_pid(getpid()), ipc->player.team_id);
     for (size_t y = 0; y < MAP_HEIGHT; y++) {
         for (size_t x = 0; x < MAP_WIDTH; x++)

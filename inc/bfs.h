@@ -36,7 +36,7 @@ typedef struct s_bfs_graph {
 } t_bfs_graph;
 
 
-e_bfs_direction bfs_unsafe(t_ipc *ipc, t_player *player, t_map *map);
+e_bfs_direction bfs_unsafe(t_ipc *ipc);
 
 
 #endif

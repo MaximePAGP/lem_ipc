@@ -31,9 +31,13 @@
         #define FIVE_MS 500000 // 0,5s
     #endif
 
+    #ifndef EMPTY_CELL
+        #define EMPTY_CELL 0
+    #endif
 
-    #define EMPTY_CELL 0
-
+    #ifndef MSG_LENGHT
+        #define MSG_LENGTH 128
+    #endif
 
 typedef struct  s_player {
     size_t  x;
@@ -67,7 +71,7 @@ typedef struct  s_ipc {
 
 typedef struct  s_msg {
     long    mtype;
-    char    mtext[128];
+    char    mtext[MSG_LENGTH];
 }   t_msg;
 
 extern volatile sig_atomic_t G_IS_RUNNING;

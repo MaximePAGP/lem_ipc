@@ -103,9 +103,11 @@ static void set_fake_player(t_player *fake_player, size_t x, size_t y, int team_
 }
 
 
-e_bfs_direction bfs_unsafe(t_ipc *ipc, t_player *player, t_map *map) {
+e_bfs_direction bfs_unsafe(t_ipc *ipc) {
     t_player        fake_player = {0};
     t_bfs_graph     graph = {0};
+    t_map          *map = ipc->s_map;
+    t_player       *player = &ipc->player;
     e_bfs_direction direction = BFS_DIR_INIT;
     t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
 
@@ -134,11 +136,11 @@ e_bfs_direction bfs_unsafe(t_ipc *ipc, t_player *player, t_map *map) {
         direction = graph.closest_ally->dir;
     }
 
-    if (graph.closest_enemy) printf("Closest enemy: (y:%zu , x:%zu), distance: %zu\n", graph.closest_enemy->y, graph.closest_enemy->x, graph.closest_enemy->distance);
-    if (graph.closest_ally) printf("Closest ally: (y:%zu , x:%zu), distance: %zu\n", graph.closest_ally->y, graph.closest_ally->x, graph.closest_ally->distance);
-    else printf("No closest ally found\n");
+    // if (graph.closest_enemy) printf("Closest enemy: (y:%zu , x:%zu), distance: %zu\n", graph.closest_enemy->y, graph.closest_enemy->x, graph.closest_enemy->distance);
+    // if (graph.closest_ally) printf("Closest ally: (y:%zu , x:%zu), distance: %zu\n", graph.closest_ally->y, graph.closest_ally->x, graph.closest_ally->distance);
+    // else printf("No closest ally found\n");
 
-    printf("Direction to move: %d\n", direction);
+    // printf("Direction to move: %d\n", direction);
 
     return (direction);
 }

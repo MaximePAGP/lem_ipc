@@ -23,12 +23,12 @@
 
 
     #ifndef EIGTH_MS
-        #define EIGTH_MS 8000 // 0,8s
+        #define EIGTH_MS 800000 // 0,8s
     #endif
 
 
     #ifndef FIVE_MS
-        #define FIVE_MS 5000 // 0,5s
+        #define FIVE_MS 500000 // 0,5s
     #endif
 
 

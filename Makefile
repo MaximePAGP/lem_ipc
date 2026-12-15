@@ -20,6 +20,8 @@ DEBUG_SRCS			= 	${DIR_SRCS}/debug/display_map.c \
 GAME_PLAYER_SRCS	= 	${DIR_PLAYER_SRCS}/mouvement.c \
 						${DIR_PLAYER_SRCS}/spawn.c \
 						${DIR_PLAYER_SRCS}/bfs.c \
+						${DIR_PLAYER_SRCS}/message.c \
+
 
 GAME_LOGIC_SRCS		= 	${DIR_GAME_LOGIC_SRCS}/death.c \
 						${DIR_GAME_LOGIC_SRCS}/start.c \

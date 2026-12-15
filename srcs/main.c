@@ -5,6 +5,7 @@
 #include "bfs.h"
 
 #include <stdlib.h>
+#include <string.h>
 
 volatile sig_atomic_t   G_IS_RUNNING = 1;
 
@@ -16,6 +17,9 @@ static void set_ipc_defaults(t_ipc *ipc) {
     ipc->shm_id = -1;
     ipc->sem_id = -1;
     ipc->msg_id = -1;
+    ipc->s_map = NULL;
+    memset(&ipc->player, 0, sizeof(t_player));
+    memset(&ipc->s_msg_queue, 0, sizeof(t_message_queue));
 }
 
 

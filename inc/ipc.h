@@ -1,16 +1,16 @@
 #ifndef IPC_H
 #define IPC_H
 
-
-#include <sys/types.h>
-#include <sys/shm.h>
-#include <sys/sem.h>
-#include <sys/msg.h>
-#include <unistd.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <stdbool.h>
-#include <signal.h>
+# include "message.h"
+# include <sys/types.h>
+# include <sys/shm.h>
+# include <sys/sem.h>
+# include <sys/msg.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdio.h>
+# include <stdbool.h>
+# include <signal.h>
 
     #ifndef MAP_WIDTH
         #define MAP_WIDTH 9
@@ -35,18 +35,6 @@
         #define EMPTY_CELL 0
     #endif
 
-    #ifndef MSG_LENGHT
-        #define MSG_LENGTH 128
-    #endif
-
-typedef struct  s_player {
-    size_t  x;
-    size_t  y;
-    int     team_id;
-    pid_t   pid;
-}   t_player;
-
-
 
 typedef struct s_map {
     int         cells[MAP_HEIGHT][MAP_WIDTH];
@@ -58,21 +46,17 @@ typedef struct s_map {
 
 
 typedef struct  s_ipc {
-    key_t       shm_key;
-    key_t       sem_key;
-    key_t       msg_key;
-    int         shm_id;
-    int         sem_id;
-    int         msg_id;
-    t_map       *s_map;
-    t_player    player;
+    key_t               shm_key;
+    key_t               sem_key;
+    key_t               msg_key;
+    int                 shm_id;
+    int                 sem_id;
+    int                 msg_id;
+    t_map               *s_map;
+    t_message_queue     s_msg_queue;
+    t_player            player;
 }   t_ipc;
 
-
-typedef struct  s_msg {
-    long    mtype;
-    char    mtext[MSG_LENGTH];
-}   t_msg;
 
 extern volatile sig_atomic_t G_IS_RUNNING;
 

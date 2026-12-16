@@ -53,7 +53,6 @@ typedef struct  s_ipc {
     int                 sem_id;
     int                 msg_id;
     t_map               *s_map;
-    t_message_queue     s_msg_queue;
     t_player            player;
 }   t_ipc;
 

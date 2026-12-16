@@ -39,7 +39,7 @@ void    send_target(int msg_id, t_player *player) {
 
 
 void    pick_target(int msg_id, t_player *player) {
-    if (player->target.from_msg) return; // will be reset on lost target
+    if (player->target.team_id != EMPTY_CELL) return; // will be reset on lost target
 
     if (!receive_target(msg_id, player->team_id, &player->target))
         return;

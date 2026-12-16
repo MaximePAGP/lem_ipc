@@ -58,7 +58,7 @@ static void reset_target(t_target *target) {
 
 
 void    track_target(t_map *map, t_player *player) {
-    if (!map || !player || !player->target.from_msg) return;
+    if (!map || !player || player->target.team_id == EMPTY_CELL) return;
 
     t_target    *target = &player->target;
     size_t      x = target->x;

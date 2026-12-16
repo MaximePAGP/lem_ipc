@@ -78,12 +78,10 @@ static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_dir
 
 
 static  void    assign_target(t_player *player, t_bfs_node *node) {
-    if (!player || player->target.from_msg || !node) return;
+    if (!player || !node || player->target.team_id != EMPTY_CELL) return;
 
-    if (node->x != player->target.x || node->y != player->target.y ||
-        node->cell != player->target.team_id)
-        player->target.is_sent = false;
-
+    player->target.from_msg = false;
+    player->target.is_sent = false;
     player->target.x = node->x;
     player->target.y = node->y;
     player->target.team_id = node->cell;

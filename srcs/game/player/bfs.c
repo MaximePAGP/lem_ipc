@@ -1,5 +1,6 @@
 #include "../../../inc/bfs.h"
 #include "../../../inc/game_logic.h"
+#include "../../../inc/player.h"
 
 
 static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
@@ -76,6 +77,18 @@ static    void    push_edge(t_bfs_graph *graph, t_bfs_node *curr_node, e_bfs_dir
 }
 
 
+static  void    assign_target(t_player *player, t_bfs_node *node) {
+    if (!player || player->target.from_msg || !node) return;
+
+    if (node->x != player->target.x || node->y != player->target.y ||
+        node->cell != player->target.team_id)
+        player->target.is_sent = false;
+
+    player->target.x = node->x;
+    player->target.y = node->y;
+    player->target.team_id = node->cell;
+}
+
 static   void    assign_closest_player(t_bfs_graph *graph, t_bfs_node *node, t_player *player) {
     if (!graph || !node) return;
 
@@ -87,8 +100,10 @@ static   void    assign_closest_player(t_bfs_graph *graph, t_bfs_node *node, t_p
         if (!graph->closest_ally || node->distance < graph->closest_ally->distance)
             graph->closest_ally = node;
     } else {
-        if (!graph->closest_enemy || node->distance < graph->closest_enemy->distance)
+        if (!graph->closest_enemy || node->distance < graph->closest_enemy->distance) {
             graph->closest_enemy = node;
+            assign_target(player, node);
+        }
     }
 }
 

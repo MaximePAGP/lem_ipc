@@ -1,7 +1,6 @@
 #ifndef IPC_H
 #define IPC_H
 
-# include "message.h"
 # include <sys/types.h>
 # include <sys/shm.h>
 # include <sys/sem.h>
@@ -43,6 +42,29 @@ typedef struct s_map {
     bool        is_game_started;
 }   t_map;
 
+
+typedef struct  s_target {
+    int     team_id;
+    size_t  x;
+    size_t  y;
+    bool    from_msg;
+    bool    is_sent;    // already sent to the team, don't send it again
+}   t_target;
+
+
+typedef struct  s_message {
+    long        mtype;
+    t_target    target;
+}   t_message;
+
+
+typedef struct  s_player {
+    size_t      x;
+    size_t      y;
+    int         team_id;
+    pid_t       pid;
+    t_target    target;
+}   t_player;
 
 
 typedef struct  s_ipc {

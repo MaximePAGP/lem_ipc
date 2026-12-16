@@ -1,14 +1,10 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
+# include "ipc.h"
 
-
-
-typedef struct  s_message {
-    long        mtype;
-    // t_player    target;
-}   t_message;
-
-
+void    send_target(int msg_id, t_player *player);
+void    pick_target(int msg_id, t_player *player);
+void    track_target(t_map *map, t_player *player);
 
 #endif

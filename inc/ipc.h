@@ -47,8 +47,7 @@ typedef struct  s_target {
     int     team_id;
     size_t  x;
     size_t  y;
-    bool    from_msg;
-    bool    is_sent;    // already sent to the team, don't send it again
+    bool    to_send;
 }   t_target;
 
 

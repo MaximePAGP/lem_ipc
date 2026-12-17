@@ -23,14 +23,14 @@ static    bool    receive_target(int msg_id, int team_id, t_target *out) {
 void    send_target(int msg_id, t_player *player) {
     t_message   msg;
     
-    if (!player || player->target.from_msg || player->target.is_sent ||
+    if (!player || !player->target.to_send ||
         player->target.team_id == EMPTY_CELL) return;
 
     msg.mtype = player->team_id;
     msg.target = player->target;
 
     if (msgsnd(msg_id, &msg, sizeof(msg.target), IPC_NOWAIT) != -1) {
-        player->target.is_sent = true;
+        player->target.to_send = false;
         return;
     }
     if (errno != EAGAIN)
@@ -44,7 +44,7 @@ void    pick_target(int msg_id, t_player *player) {
     if (!receive_target(msg_id, player->team_id, &player->target))
         return;
     printf("Received target from team %d at (%zu, %zu)\n", player->team_id, player->target.x, player->target.y);
-    player->target.from_msg = true;
+    player->target.to_send = false;
 }
 
 
@@ -52,8 +52,7 @@ static void reset_target(t_target *target) {
     target->team_id = EMPTY_CELL;
     target->x = 0;
     target->y = 0;
-    target->from_msg = false;
-    target->is_sent = false;
+    target->to_send = false;
 }
 
 

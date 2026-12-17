@@ -20,7 +20,6 @@ static void set_ipc_defaults(t_ipc *ipc) {
     ipc->msg_id = -1;
     ipc->s_map = NULL;
     memset(&ipc->player, 0, sizeof(t_player));
-    ipc->player.target.from_msg = false;
 }
 
 

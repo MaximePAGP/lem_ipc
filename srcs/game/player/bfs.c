@@ -92,9 +92,16 @@ static   void    assign_closest_player(t_bfs_graph *graph, t_bfs_node *node, t_p
     
     if (node->cell == player->team_id) return;
 
-    if (!graph->closest_enemy || node->distance < graph->closest_enemy->distance) {
+    if (!graph->closest_enemy && player->target.team_id == EMPTY_CELL) {
         graph->closest_enemy = node;
         assign_target(player, node);
+    }
+
+    if (!graph->closest_enemy && player->target.team_id != EMPTY_CELL) {
+        if (node->cell == player->target.team_id && node->x == player->target.x && node->y == player->target.y) {
+            graph->closest_enemy = node;
+            assign_target(player, node);
+        }
     }
 }
 

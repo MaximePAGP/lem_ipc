@@ -17,7 +17,6 @@ static    void    init_graph_unsafe(t_bfs_graph *graph, t_map *map) {
     graph->queue.front = 0;
     graph->queue.back = 0;
     graph->closest_enemy = NULL;
-    graph->closest_ally = NULL;
 }
 
 
@@ -27,7 +26,7 @@ static  bool    is_empty(t_bfs_queue *queue) {
 
 
 static bool has_find_closest_player(t_bfs_graph *graph) {
-    return (graph->closest_enemy != NULL && graph->closest_ally != NULL);
+    return (graph->closest_enemy != NULL);
 }
 
 
@@ -91,16 +90,11 @@ static   void    assign_closest_player(t_bfs_graph *graph, t_bfs_node *node, t_p
 
     if (node->cell == EMPTY_CELL || node->distance == 0) return;
     
-    int ally_team_id = player->team_id;
+    if (node->cell == player->team_id) return;
 
-    if (node->cell == ally_team_id) {
-        if (!graph->closest_ally || node->distance < graph->closest_ally->distance)
-            graph->closest_ally = node;
-    } else {
-        if (!graph->closest_enemy || node->distance < graph->closest_enemy->distance) {
-            graph->closest_enemy = node;
-            assign_target(player, node);
-        }
+    if (!graph->closest_enemy || node->distance < graph->closest_enemy->distance) {
+        graph->closest_enemy = node;
+        assign_target(player, node);
     }
 }
 
@@ -118,7 +112,6 @@ e_bfs_direction bfs_unsafe(t_ipc *ipc) {
     t_bfs_graph     graph = {0};
     t_map          *map = ipc->s_map;
     t_player       *player = &ipc->player;
-    e_bfs_direction direction = BFS_DIR_INIT;
     t_bfs_node      *curr_node = &graph.nodes[player->y][player->x];
 
     init_graph_unsafe(&graph, map);
@@ -140,17 +133,8 @@ e_bfs_direction bfs_unsafe(t_ipc *ipc) {
         }
     }
 
-    if (graph.closest_enemy) {
-        direction = graph.closest_enemy->dir;
-    } else if (graph.closest_ally) {
-        direction = graph.closest_ally->dir;
-    }
+    if (!graph.closest_enemy)
+        return (BFS_DIR_INIT);
 
-    // if (graph.closest_enemy) printf("Closest enemy: (y:%zu , x:%zu), distance: %zu\n", graph.closest_enemy->y, graph.closest_enemy->x, graph.closest_enemy->distance);
-    // if (graph.closest_ally) printf("Closest ally: (y:%zu , x:%zu), distance: %zu\n", graph.closest_ally->y, graph.closest_ally->x, graph.closest_ally->distance);
-    // else printf("No closest ally found\n");
-
-    // printf("Direction to move: %d\n", direction);
-
-    return (direction);
+    return (graph.closest_enemy->dir);
 }
